@@ -1,0 +1,3 @@
+- The system is reliable and works in every way
+- The First input must be a string then it will add, delete and find the item correctly
+- The performance is also very good
