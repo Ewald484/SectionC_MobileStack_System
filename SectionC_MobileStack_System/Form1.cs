@@ -22,15 +22,22 @@ namespace SectionC_MobileStack_System
 
             lblOutput.Text = "Record Added";
 
+            if (code == "" && make == "" && quantity == 0)
+            {
+                lblOutput.Text = "Invalid Record";
+            }
+
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
 
+            string code = txtCode.Text.Trim();
+
             for (int i = 0; i < lstOutput.Items.Count; i++)
             {
 
-                if (lstOutput.Items[i].ToString().Contains(txtCode.Text))
+                if (lstOutput.Items[i].ToString().Contains(code))
                 {
                     lstOutput.Items.RemoveAt(i);
                     lblOutput.Text = "Record Deleted";
@@ -43,17 +50,24 @@ namespace SectionC_MobileStack_System
                 }
             }
         }
-
+    
         private void btnFind_Click(object sender, EventArgs e)
         {
 
-            if (lstOutput.Items.Contains(txtCode.Text))
+            string code = txtCode.Text.Trim();
+            
+
+            for (int i = 0; i < lstOutput.Items.Count; i++)
             {
-                lblOutput.Text = "Record Not Found";
-            }
-            else
-            {
-                lblOutput.Text = "Record Found";
+                if (lstOutput.Items[i].ToString().Contains(code))
+                {
+                    lblOutput.Text = "Record Found";
+                    return;
+                }
+                else
+                {
+                    lblOutput.Text = "Record Not Found";
+                }
             }
 
         }
